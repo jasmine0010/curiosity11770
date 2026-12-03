@@ -70,4 +70,7 @@ const home=fs.readFileSync(path.join(root,'constellation/home.html'),'utf8');
 assert.equal((home.match(/class="chart-point /g)||[]).length,map.fieldStars.length,'Fixed field is rendered from editable data');
 assert.equal((home.match(/class="chart-comet"/g)||[]).length,map.comets.length,'Comet paths are rendered from editable data');
 assert(!/Math\.random|bg-star|red-nebula/.test(fs.readFileSync(path.join(root,'assets/constellation/site.js'),'utf8')),'Map has no procedural scatter or nebula');
+// Curiosity's Navigators tab keeps every word of Constellation's Navigators | Mentors page.
+const words = html => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+assert.equal(words(fs.readFileSync(path.join(root,'content/navigators.html'),'utf8')), words(fs.readFileSync(path.join(content,'pages/navigators-mentors.html'),'utf8')), 'Navigators wording retained');
 console.log(`PASS: ${pages.length} Constellation pages, ${embeds} embeds, local images/links, search coverage, six star destinations.`);

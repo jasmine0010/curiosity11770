@@ -15,6 +15,7 @@ The server supports both saved `.html` pages and the original extensionless rout
 - `content/home.html`: homepage copy, photos, and slideshow markup.
 - `content/pages.json`: the existing site's extracted editorial content.
 - `content/resources/`: the Resources landing page and all English/Spanish guides.
+- `content/navigators.html`: the Navigators | Mentors page, with mentor profiles in the Meet the Team card format. Its wording must match `content/constellation/pages/navigators-mentors.html` (checked by `tests/constellation.cjs`).
 - `assets/design/resources.css`: resource cards, guide images, and document layouts.
 - `assets/placeholders/`: three user-supplied photos reused as placeholders.
 
@@ -24,7 +25,7 @@ The most recent season in the supplied content is 2024–25; it is presented as 
 
 ## Constellation
 
-The original recreation is at `/constellation/home.html` and includes 27 public pages, the star map, local images, and site search. Curiosity's Resources link now opens `/resources.html`, which links directly to 17 English guides and two Spanish guides beneath `/resources/`. Resources is the single landing page; categories and Spanish resources are sections on that page.
+The original recreation is at `/constellation/home.html` and includes 27 public pages, the star map, local images, and site search. Curiosity's North Star | Resources link opens `/resources.html`, which links directly to 17 English guides beneath `/resources/`, grouped into category sections. The two Spanish guides have their own landing page, North Star en español (`/resources/es/index.html`, from `content/resources/es/index.html`), nested beneath North Star | Resources in the menu.
 
 Run `node scripts/build.cjs` to rebuild both sites. This also finds Codex's bundled Python on Windows when `python` is not on PATH. Preview with the existing `node preview.cjs` server.
 

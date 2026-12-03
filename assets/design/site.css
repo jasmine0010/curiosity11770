@@ -1074,3 +1074,25 @@ body:has(.season-page-content){--page-content-width:1100px;--season-start:clamp(
 .community-girl-feature .community-girl-photo{width:100%;max-width:320px}
 #main .community-girl-copy>:first-child{margin-top:0}
 @media(max-width:700px){.community-girl-feature{grid-template-columns:1fr;gap:28px}.community-girl-feature .community-girl-photo{max-width:280px}}
+
+/* North Star en español sits beneath North Star | Resources in both menus. */
+.nav-more-panel{grid-auto-flow:row dense}
+.nav-more-panel .nav-sub{grid-column:1;padding-left:22px;font-size:16px;color:var(--muted)}
+.nav-more-panel .nav-sub:hover,.nav-more-panel .nav-sub[aria-current]{color:var(--white)}
+.nav-more-panel .nav-sub:after{left:22px}
+#site-nav>a.nav-sub{padding-left:20px;font-size:15px;color:var(--muted)}
+#site-nav>a.nav-sub:hover,#site-nav>a.nav-sub[aria-current]{color:var(--white)}
+#site-nav>a.nav-sub:after{left:20px}
+
+/* Navigators: mentor profiles in the Meet the Team card format, with their full listing below the name. */
+.navigators-intro strong{color:var(--white);font-weight:500}
+.navigators-intro p{margin:0 0 16px}
+.navigators-intro .button{margin-top:8px}
+.mentor-card figcaption span a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.mentor-card figcaption span a:hover{color:var(--white)}
+.mentor-details{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.mentor-details p{margin:0 0 10px;color:var(--muted);font-size:15px;line-height:1.6}
+.mentor-details p:last-child{margin-bottom:0}
+.mentor-details b{color:var(--white);font-weight:500}
+@media(max-width:900px){.navigators-page .member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 32px}}
+@media(max-width:600px){.navigators-page .member-grid{grid-template-columns:minmax(0,1fr);gap:48px}.navigators-page .member-card img{max-width:330px}}

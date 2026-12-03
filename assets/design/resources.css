@@ -31,7 +31,6 @@
 .resources-page .c-embed iframe{display:block;width:100%;height:560px;border:1px solid var(--line);background:#fff}
 .resources-page .c-embed:has(iframe[src*="youtube"]) iframe{height:auto;aspect-ratio:16/9}
 .resources-page .c-embed .c-action{width:100%;margin:12px 0 0}
-.resource-spanish>*+*{margin-top:var(--body-gap)}
 @media(max-width:1000px){.resources-page .c-content-grid:has(.c-card){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.resources-page .c-content-grid{grid-template-columns:1fr;gap:28px}.resources-page .c-embed iframe{height:420px}}
 @media(max-width:480px){.resources-page .c-content-grid:has(.c-card){grid-template-columns:1fr;gap:20px}}

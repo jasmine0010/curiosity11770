@@ -16,7 +16,7 @@ FOOTER_MARK = '<img class="brand-mark" src="/assets/design/team-logo-red.svg" al
 def link(url, label, cls=''):
     return f'<a class="{cls}" href="{url}">{label}</a>'
 def nav(current):
-    items=[('about-us.html','About Us'),('curiosity-cares.html','Curiosity Cares'),('past-seasons.html','Past Seasons'),('blog.html','Blog'),('pleiades-page/index.html','Pleiades')]
+    items=[('about-us.html','About Us'),('curiosity-cares.html','Curiosity Cares'),('past-seasons.html','Past Seasons'),('blog.html','Blog'),('pleiades-page/index.html','Pleiades'),('navigators.html','Navigators')]
     def active(item):
         if item == current:
             return True
@@ -27,13 +27,16 @@ def nav(current):
     home_current = ' aria-current="page"' if current == 'home.html' else ''
     portfolio_current = ' aria-current="page"' if current == 'portfolio-support.html' else ''
     summit_current = ' aria-current="page"' if current == 'female-empowerment-summit.html' else ''
-    resources_current = ' aria-current="page"' if current == 'resources.html' or current.startswith('resources/') else ''
-    peer_links = f'''<a href="/resources.html"{resources_current}>Resources</a><a href="/portfolio-support.html"{portfolio_current}>Portfolio Support</a><a href="/female-empowerment-summit.html"{summit_current}>Female Empowerment Summit</a>'''
+    spanish_resources = current.startswith('resources/es/')
+    resources_current = ' aria-current="page"' if (current == 'resources.html' or current.startswith('resources/')) and not spanish_resources else ''
+    spanish_current = ' aria-current="page"' if spanish_resources else ''
+    # The Spanish landing page is nested directly beneath North Star in both menus.
+    peer_links = f'''<a href="/resources.html"{resources_current}>North Star | Resources</a><a class="nav-sub" href="/resources/es/index.html" lang="es"{spanish_current}>North Star en español</a><a href="/portfolio-support.html"{portfolio_current}>Portfolio Support</a><a href="/female-empowerment-summit.html"{summit_current}>Female Empowerment Summit</a>'''
     partners_current = ' aria-current="page"' if current == 'professional-partners.html' else ''
     peer_links += f'<a href="/professional-partners.html"{partners_current}>Professional Partners</a>'
     community_current = ' aria-current="page"' if current == 'community-partners.html' else ''
     peer_links += f'<a href="/community-partners.html"{community_current}>Community Partners</a>'
-    mobile_peer_links = peer_links.replace('<a ', '<a class="nav-peer-mobile" ')
+    mobile_peer_links = peer_links.replace('<a class="nav-sub" ', '<a class="nav-peer-mobile nav-sub" ').replace('<a href=', '<a class="nav-peer-mobile" href=')
     return f'''<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/home.html" aria-label="Curiosity 11770 home">{MARK}<span>Curiosity<small>Robotics · 11770</small></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span>+</span></button><nav id="site-nav" aria-label="Main navigation"><a class="nav-mobile-only nav-home" href="/home.html"{home_current}>Home</a>{primary_links}<a class="nav-contact" href="/contact.html"{' aria-current="page"' if current == 'contact.html' else ''}>Contact</a><button class="nav-more-toggle" aria-expanded="false" aria-controls="nav-more-panel">More <span aria-hidden="true">+</span></button>{mobile_peer_links}<div class="nav-more-panel" id="nav-more-panel">{peer_links}</div></nav></header>'''
 def footer(current):
     contact_icons = '''<div class="footer-contact-links">
@@ -249,8 +252,10 @@ def page_body(page):
             season_label = season_match.group(1).replace('-', '–')
             crumbs.append(f'<a href="{season_url}">{season_label}</a>')
     if page.get('resource_content') and name != 'resources.html':
-        crumbs.append('<a href="/resources.html">Resources</a>')
-    crumbs.append(f'<span aria-current="page">{html.escape(title)}</span>')
+        crumbs.append('<a href="/resources.html">North Star</a>')
+        if name.startswith('resources/es/') and name != 'resources/es/index.html':
+            crumbs.append('<a href="/resources/es/index.html">North Star en español</a>')
+    crumbs.append(f'<span aria-current="page">{html.escape(page.get("breadcrumb", title))}</span>')
     breadcrumb = '<nav class="page-breadcrumb" aria-label="Breadcrumb">' + '<span class="breadcrumb-separator" aria-hidden="true">/</span>'.join(crumbs) + '</nav>'
     hero=f'''<section class="page-hero section-pad"><div class="masthead-top">{breadcrumb}{season_context}</div><div class="masthead-title"><h1>{header_title}</h1></div><div class="masthead-art" aria-hidden="true">{masthead_art}</div></section>'''
     sibling=''
@@ -265,6 +270,10 @@ def page_body(page):
     if name == 'contact.html':
         contact_content = (ROOT / 'content/contact.html').read_text(encoding='utf-8')
         return f'<div class="page-masthead masthead-{masthead_kind}">{hero}</div><div class="page-content section-pad contact-page">{contact_content}</div>'
+    if name == 'navigators.html':
+        # Mentor profiles reuse the Meet the Team cards; wording comes from Constellation's Navigators page.
+        navigators_content = (ROOT / 'content/navigators.html').read_text(encoding='utf-8')
+        return f'<div class="page-masthead masthead-{masthead_kind}">{hero}</div><div class="page-content section-pad team-page navigators-page">{navigators_content}</div>'
     parts=[]
     source_sections = [] if page_kind == 'team-page' else page['sections']
     for i,section in enumerate(source_sections):
@@ -460,7 +469,7 @@ for page in pages:
     language = page.get('lang', 'en')
     output=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b0b0b"><meta name="description" content="Curiosity 11770. A robotics team of girls and gender minorities from Marlborough School, Los Angeles. Participating in FIRST Tech Challenge since 2016."><title>{html.escape(title)}</title><link rel="icon" href="/assets/design/team-logo-red.svg?v=20260919" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/design/site.css?v=20260919s"><link rel="stylesheet" href="/assets/design/typography.css?v=20261002b"><script src="/assets/design/site.js?v=20260923a" defer></script></head><body id="top">{nav(page['path'])}<main id="main">{body}</main>{footer(page['path'])}</body></html>'''
-    output = normalize_site_text(output).replace('site.css?v=20260919s', 'site.css?v=20261003u').replace('site.js?v=20260923a', 'site.js?v=20261002b')
+    output = normalize_site_text(output).replace('site.css?v=20260919s', 'site.css?v=20261202b').replace('site.js?v=20260923a', 'site.js?v=20261002b')
     output = output.replace('<html lang="en">', f'<html lang="{language}">')
     if page.get('resource_content'):
         resource_styles = '<link rel="stylesheet" href="/assets/design/resources.css?v=20261002b">'

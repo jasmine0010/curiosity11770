@@ -792,10 +792,24 @@
     ]
   },
   {
+    "path": "navigators.html",
+    "title": "Navigators | Mentors",
+    "sections": []
+  },
+  {
     "path": "resources.html",
-    "title": "Resources",
+    "title": "North Star | Resources",
+    "breadcrumb": "North Star",
     "sections": [],
     "resource_content": "content/resources/index.html"
+  },
+  {
+    "path": "resources/es/index.html",
+    "title": "North Star en Español | Recursos",
+    "breadcrumb": "North Star en español",
+    "sections": [],
+    "resource_content": "content/resources/es/index.html",
+    "lang": "es"
   },
   {
     "path": "resources/cad-best-practices.html",
